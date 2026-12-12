@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Italianno, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const displayFont = Cormorant_Garamond({
+const displayFont = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: "300 700",
 });
 
-const sansFont = Montserrat({
+const sansFont = localFont({
+  src: "./fonts/montserrat-latin.woff2",
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
 });
 
-const scriptFont = Italianno({
+const scriptFont = localFont({
+  src: "./fonts/italianno-latin.woff2",
   variable: "--font-script",
-  subsets: ["latin"],
   weight: "400",
 });
 
