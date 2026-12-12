@@ -1,0 +1,1 @@
+ALTER TABLE `events` ADD `final_itinerary` text DEFAULT '' NOT NULL;

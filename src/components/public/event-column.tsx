@@ -1,9 +1,10 @@
 import Image from "next/image";
 import type { Event } from "@/src/db/schema";
 import { formatEventSchedule } from "@/src/lib/dates";
+import { RichTextContent } from "@/src/components/rich-text/rich-text-content";
 import { EventDetailsDialog } from "./event-details-dialog";
 
-export function EventColumn({ event }: { event: Event }) {
+export function EventColumn({ event, finalInvitation = false }: { event: Event; finalInvitation?: boolean }) {
   const isSaturday = event.slug === "sabado";
 
   const icon = (
@@ -48,6 +49,7 @@ export function EventColumn({ event }: { event: Event }) {
       </p>
       <p className="event-column__subtitle">{event.subtitle}</p>
       {isSaturday && icon}
+      {finalInvitation && <RichTextContent value={event.finalItinerary} className="event-column__final-itinerary" />}
       <div className="event-column__dress">
         {event.dressCodeTitle && <p className="event-column__label">{event.dressCodeTitle}</p>}
         {event.dressCodeDescription && <p className="event-column__value">{event.dressCodeDescription}</p>}

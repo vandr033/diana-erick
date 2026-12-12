@@ -134,6 +134,20 @@
       "when": 1795573081868,
       "tag": "0018_invitation_transport",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1797116447688,
+      "tag": "0019_final_event_itinerary",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1797117250015,
+      "tag": "0020_event_transport_info",
+      "breakpoints": true
     }
   ]
 }

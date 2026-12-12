@@ -8,6 +8,7 @@ import type { RsvpConfirmation } from "@/src/lib/rsvp-server";
 import { guestGuidePages, type GuidePage } from "@/src/lib/wedding-guide";
 import { DeadlineSection } from "./deadline-section";
 import { RsvpFeedback } from "./rsvp-feedback";
+import { TransportInformation } from "./transport-information";
 
 type RsvpFormSettings = Pick<SiteSettings, "attendancePromptLabel" | "commentLabel" | "confirmationMessage" | "confirmationTitle" | "fullNameLabel" | "submitButtonLabel" | "rsvpTitle" | "rsvpClosedMessage" | "rsvpDeadlineDate" | "deadlineSubtitle">;
 
@@ -102,6 +103,7 @@ function DayAttendance({ event, names, people, open, onToggle, incomplete, onCha
   const attendees = people.filter((person) => person.attendance === "yes");
   const attending = attendees.length;
   const transportAnswer = groupAnswer(attendees.map((person) => person.transport));
+  const transportRequested = attendees.some((person) => person.transport === "yes");
   const attendanceAnswer = groupAnswer(people.map((person) => person.attendance));
   const showIndividuals = customAttendance || attendanceAnswer === "some";
   const hasGroup = people.length > 1;
@@ -163,6 +165,7 @@ function DayAttendance({ event, names, people, open, onToggle, incomplete, onCha
           <AttendanceOptions fieldId={`${panelId}-transport`} value={transportAnswer === "some" ? "" : transportAnswer}
             onChange={answerTransport} labels={transportLabels} choices={["yes", "no"]} />
         </div>}
+        {transportRequested && <TransportInformation value={event.transportInfo} className="rsvp-transport__info" />}
         {incomplete && !pending && transportPending && <p className="field-error rsvp-day__error" role="alert">Responde Sí o No para el transporte.</p>}
       </div>}
       <details className="rsvp-comments">
@@ -305,7 +308,13 @@ export function RsvpForm({ settings, events, endpoint = "/api/rsvp", initialFull
           {days.map(({ event, field }) => {
             const people = confirmation.party?.attendanceByDay?.[field];
             return <div key={event.id}><dt>{event.title}</dt><dd>{people
-              ? <ul>{people.map((person, index) => <li key={index}>{confirmedNames[index]} · {personAttendanceLabels[person.attendance]}{transportIncluded && person.transport && <> · Transporte {transportLabels[person.transport]}</>}{person.comment && <p>{person.comment}</p>}</li>)}</ul>
+              ? <>
+                <ul>{people.map((person, index) => <li key={index}>{confirmedNames[index]} · {personAttendanceLabels[person.attendance]}{transportIncluded && person.transport && <> · Transporte {transportLabels[person.transport]}</>}{person.comment && <p>{person.comment}</p>}</li>)}</ul>
+                {transportIncluded && people.some((person) => person.transport === "yes") && <div className="rsvp-confirmation-transport">
+                  <p className="rsvp-confirmation-transport__label">Información de transporte</p>
+                  <TransportInformation value={event.transportInfo} className="rsvp-confirmation-transport__content" />
+                </div>}
+              </>
               : attendanceLabels[confirmation[field]]}</dd></div>;
           })}
           {confirmation.comment && <div><dt>Comentario</dt><dd>{confirmation.comment}</dd></div>}

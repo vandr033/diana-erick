@@ -30,9 +30,12 @@ export async function InvitationV2Page({ saturdayOnly = false, transportIncluded
 
   return (
     <InvitationExperience content={content} transportDays={phase === "final"
-      ? transportIncluded ? rsvpDays.filter(({ slug }) => visibleEvents.some((event) => event.slug === slug)) : []
+      ? transportIncluded ? rsvpDays.flatMap(({ slug }) => {
+        const event = visibleEvents.find((item) => item.slug === slug);
+        return event ? [{ slug, label: event.title, info: event.transportInfo }] : [];
+      }) : []
       : undefined}>
-      <ItinerarySection events={invitationEvents} />
+      <ItinerarySection events={invitationEvents} finalInvitation={phase === "final"} />
       {!saturdayOnly && <HospitalitySection settings={settings} events={phase === "final" ? visibleEvents : undefined} showTransport={phase !== "final" || transportIncluded} />}
       {phase === "final" && settings.finalInvitationDetails && (
         <section className="rsvp-section rsvp-section--details" aria-labelledby="final-invitation-details">

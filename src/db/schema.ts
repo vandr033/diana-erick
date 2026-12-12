@@ -91,6 +91,8 @@ export const events = sqliteTable(
     address: text("address"),
     mapsUrl: text("maps_url"),
     description: text("description"),
+    finalItinerary: text("final_itinerary").notNull().default(""),
+    transportInfo: text("transport_info").notNull().default(""),
     dressCodeTitle: text("dress_code_title"),
     dressCodeDescription: text("dress_code_description"),
     additionalNote: text("additional_note"),

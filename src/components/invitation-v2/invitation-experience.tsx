@@ -11,12 +11,13 @@ import { useSearchParams } from "next/navigation";
 import type { WeddingInvitationContent } from "./invitation-content";
 import { ClosedEnvelope } from "./closed-envelope";
 import { useEnvelopeInteraction } from "./use-envelope-interaction";
+import { TransportInformation } from "@/src/components/public/transport-information";
 import styles from "./invitation-v2.module.css";
 
 type InvitationExperienceProps = {
   content: WeddingInvitationContent;
   children: ReactNode;
-  transportDays?: readonly { slug: string; label: string }[];
+  transportDays?: readonly { slug: string; label: string; info: string }[];
 };
 
 export function InvitationExperience({
@@ -92,6 +93,7 @@ export function InvitationExperience({
           <p className="eyebrow">{transportDay.label}</p>
           <h2 id="transport-title" ref={transportHeadingRef} tabIndex={-1}>Transporte</h2>
           <div className="rsvp-rule" />
+          <TransportInformation value={transportDay.info} className="rsvp-transport__info" />
           <Link className="button button--outline transport-back" href="?confirmar=1#confirmar" prefetch={false}
             onNavigate={(navigation) => {
               navigation.preventDefault();

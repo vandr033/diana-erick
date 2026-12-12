@@ -1,0 +1,1 @@
+ALTER TABLE `events` ADD `transport_info` text DEFAULT '' NOT NULL;

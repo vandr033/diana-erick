@@ -113,7 +113,12 @@ export function ClosedEnvelope({
         <WaxSeal />
         <WaxSeal open />
 
-        {content.recipientName ? <span className={styles.recipientDetails} aria-hidden="true"><span>Para: {content.recipientName}</span><span className={styles.recipientDivider} /><span>{content.formattedDateRange}</span></span> : null}
+        {content.recipientName ? <span className={styles.recipientDetails} aria-hidden="true">
+          <span className={styles.recipientLabel}>Invitación para la boda</span>
+          <span className={styles.recipientName}>Para: {content.recipientName}</span>
+          <span className={styles.recipientDivider} />
+          <span className={styles.recipientDate}>{content.formattedDateRange}</span>
+        </span> : null}
 
         <button
           type="button"

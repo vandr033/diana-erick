@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { attendanceValues } from "@/src/db/schema";
 import { maxCompanions } from "@/src/lib/invitation-party";
+import { parseRichTextDocument } from "@/src/lib/rich-text";
 
 const requiredText = (message: string, max = 500) =>
   z.string().trim().min(1, message).max(max, `No puede superar los ${max} caracteres.`);
@@ -116,6 +117,8 @@ export const eventSchema = z.object({
   address: z.string().trim().max(300).nullable().optional(),
   mapsUrl: z.union([z.literal(""), z.string().url("La URL de ubicación no es válida.").refine((value) => value.startsWith("http://") || value.startsWith("https://"), "La URL debe comenzar con http o https.")]).nullable().optional(),
   description: z.string().trim().max(1000).nullable().optional(),
+  finalItinerary: z.string().max(25000, "El itinerario es demasiado extenso.").refine((value) => !value || parseRichTextDocument(value) !== null, "El formato del itinerario no es válido."),
+  transportInfo: z.string().max(25000, "La información de transporte es demasiado extensa.").refine((value) => !value || parseRichTextDocument(value) !== null, "El formato de la información de transporte no es válido."),
   dressCodeTitle: z.string().trim().max(80).nullable().optional(),
   dressCodeDescription: z.string().trim().max(300).nullable().optional(),
   additionalNote: z.string().trim().max(300).nullable().optional(),

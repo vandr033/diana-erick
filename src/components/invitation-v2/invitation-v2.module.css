@@ -358,22 +358,38 @@
   z-index: 9;
   top: 69%;
   left: 50%;
-  width: 62%;
+  width: 76%;
   display: grid;
   justify-items: center;
-  gap: 11px;
+  gap: 8px;
   color: oklch(44% 0.047 104 / 0.78);
   font-family: var(--font-display), serif;
-  font-size: clamp(0.91rem, 4.1vw, 1.08rem);
   font-style: italic;
-  line-height: 1;
+  line-height: 1.15;
   text-align: center;
   transform: translateX(-50%);
   transition: opacity 180ms linear;
   pointer-events: none;
 }
 
-.recipientDetails > span:last-child {
+.recipientLabel {
+  color: oklch(44% 0.06 108 / 0.82);
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(0.56rem, 2.4vw, 0.66rem);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.recipientName {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.08rem, 4.8vw, 1.28rem);
+}
+
+.recipientDate {
   font-size: 0.95em;
 }
 
