@@ -632,8 +632,13 @@
 }
 
 .finalStage .coupleNames {
-  margin-top: clamp(19px, 5vw, 30px);
-  font-size: clamp(2.55rem, 12vw, 4.5rem);
+  margin-top: clamp(24px, 6vw, 36px);
+  font-size: clamp(2.35rem, 10.5vw, 3.85rem);
+  line-height: 0.84;
+}
+
+.finalStage .cardOrnament {
+  margin-top: clamp(21px, 5vw, 34px);
 }
 
 .conjunction {
