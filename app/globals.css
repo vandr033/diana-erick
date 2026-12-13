@@ -289,6 +289,38 @@ h1, h2, h3 { font-family: var(--font-display), serif; font-weight: 300; }
 .restaurant-guide__note { margin: 0; color: var(--color-muted); font-size: 10px; }
 .restaurant-guide__back { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--color-olive-dark); font-size: 8px; font-weight: 700; letter-spacing: .11em; text-decoration: none; text-transform: uppercase; }
 .restaurant-guide__back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.wedding-guide-page--dress { min-height: 100svh; display: grid; justify-items: center; align-items: stretch; gap: 0; padding: clamp(12px, 2vh, 24px) clamp(12px, 3vw, 42px); background: var(--color-olive-dark); }
+.wedding-guide-page--dress::before { content: none; }
+.dress-guide { position: relative; display: flex; flex-direction: column; width: min(100%, 1220px); min-height: calc(100svh - clamp(24px, 4vh, 48px)); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-cream-light); color: var(--color-ink); }
+.dress-guide__header { position: relative; z-index: 1; min-height: 148px; display: grid; align-content: center; gap: 3px; overflow: hidden; padding: 18px clamp(30px, 4.3vw, 54px); border-bottom: 1px solid var(--color-border); }
+.dress-guide__header h1 { position: relative; z-index: 1; max-width: 13ch; margin: 0; color: var(--color-olive-dark); font-size: clamp(48px, 6.5vw, 76px); line-height: .86; }
+.dress-guide__header > p:last-of-type { position: relative; z-index: 1; max-width: 40ch; margin-top: 5px; font-size: clamp(12px, 1.3vw, 14px); }
+.dress-guide__flower { position: absolute; z-index: 0; bottom: -3px; right: clamp(24px, 7vw, 90px); width: clamp(90px, 10.5vw, 130px); height: auto; opacity: .58; object-fit: contain; filter: brightness(0) saturate(100%) invert(42%) sepia(18%) saturate(779%) hue-rotate(36deg) brightness(88%) contrast(84%); }
+.dress-guide__route-label { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 clamp(30px, 4.3vw, 54px); padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent); color: var(--color-olive-dark); font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.dress-guide__route { position: relative; display: grid; flex: 1; grid-template-columns: minmax(0, 1fr); width: 100%; margin: 0; padding: 4px clamp(30px, 4.3vw, 54px) 18px; list-style: none; }
+.dress-guide__stop { position: relative; display: grid; grid-template-columns: 24px minmax(190px, .85fr) minmax(0, 1.5fr); align-items: start; column-gap: clamp(18px, 3vw, 42px); min-width: 0; padding: 22px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-border) 68%, transparent); }
+.dress-guide__stop:not(:last-child)::before { position: absolute; z-index: 0; top: 34px; left: 12px; height: 100%; border-left: 1px dashed color-mix(in srgb, var(--color-olive) 45%, transparent); content: ""; pointer-events: none; }
+.dress-guide__number { position: relative; z-index: 1; display: grid; flex: none; width: 24px; height: 24px; place-items: center; border: 1px solid color-mix(in srgb, var(--color-olive) 60%, var(--color-cream-light)); border-radius: 50%; background: var(--color-cream-light); color: var(--color-olive-dark); font-size: 8px; line-height: 1; letter-spacing: .04em; }
+.dress-guide__stop-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.dress-guide__date { color: var(--color-olive); font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.dress-guide__stop h2 { max-width: 100%; margin: 4px 0 0; color: var(--color-olive-dark); font-size: clamp(32px, 4vw, 46px); line-height: .88; letter-spacing: -.035em; }
+.dress-guide__subtitle { margin-top: 6px; font-family: var(--font-display), serif; font-size: clamp(15px, 1.7vw, 19px); line-height: 1.1; }
+.dress-guide__code { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-top: 18px; }
+.dress-guide__code-label { color: var(--color-olive-dark); font-size: 8px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.dress-guide__code-value { color: var(--color-ink); font-size: 11px; line-height: 1.45; white-space: pre-line; }
+.dress-guide__note { margin-top: 3px; color: var(--color-olive-dark); font-size: 9px; font-weight: 700; letter-spacing: .04em; line-height: 1.35; }
+.dress-guide__looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 16px); width: 100%; }
+.dress-guide__look { min-width: 0; margin: 0; text-align: left; }
+.dress-guide__look-link { position: relative; display: block; overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-border) 72%, transparent); background: var(--color-cream); color: var(--color-white); }
+.dress-guide__looks--square .dress-guide__look-link { aspect-ratio: 1 / 1; }
+.dress-guide__looks--landscape .dress-guide__look-link { aspect-ratio: 3 / 2; }
+.dress-guide__look-link img { object-fit: cover; }
+.dress-guide__look-link > span { position: absolute; right: 5px; bottom: 5px; padding: 3px 5px; background: color-mix(in srgb, var(--color-ink) 70%, transparent); color: var(--color-white); font-size: 7px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.dress-guide__look figcaption { padding-top: 5px; color: var(--color-olive-dark); font-size: 8px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.dress-guide__footer { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: auto; padding: 0 clamp(30px, 4.3vw, 54px); border-top: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent); }
+.dress-guide__footer > p { color: var(--color-muted); font-size: 10px; }
+.dress-guide__back { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--color-olive-dark); font-size: 8px; font-weight: 700; letter-spacing: .11em; text-decoration: none; text-transform: uppercase; }
+.dress-guide__back:hover { text-decoration: underline; text-underline-offset: 3px; }
 .wedding-faq details { border-bottom: 1px solid var(--color-border); }
 .wedding-faq summary { cursor: pointer; padding-block: var(--space-md); font-weight: 600; color: var(--color-olive-dark); }
 .wedding-faq p { padding-bottom: var(--space-md); white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -314,9 +346,36 @@ h1, h2, h3 { font-family: var(--font-display), serif; font-weight: 300; }
   .restaurant-guide__footer { align-items: flex-start; flex-direction: column; gap: 0; padding-inline: 24px; }
   .restaurant-guide__note { padding-top: 10px; }
   .restaurant-guide__back { min-height: 44px; }
+  .wedding-guide-page--dress { padding: 10px; }
+  .dress-guide { min-height: auto; }
+  .dress-guide__header { min-height: 132px; padding: 17px 24px; padding-right: 88px; }
+  .dress-guide__header h1 { font-size: clamp(42px, 10vw, 60px); }
+  .dress-guide__header > p:last-of-type { max-width: 30ch; font-size: 12px; }
+  .dress-guide__flower { right: 0; bottom: -5px; width: 96px; opacity: .38; }
+  .dress-guide__route-label { margin-inline: 24px; font-size: 7px; letter-spacing: .12em; }
+  .dress-guide__route { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 24px 14px; }
+  .dress-guide__stop { grid-template-columns: 24px minmax(0, 1fr); align-items: start; column-gap: 14px; padding: 16px 0 20px; }
+  .dress-guide__stop:not(:last-child)::before { top: 30px; height: 100%; }
+  .dress-guide__number { grid-column: 1; grid-row: 1; margin-top: 2px; }
+  .dress-guide__stop-info { grid-column: 2; grid-row: 1; align-items: flex-start; text-align: left; }
+  .dress-guide__date { font-size: 8px; }
+  .dress-guide__stop h2 { margin-top: 2px; font-size: clamp(29px, 8vw, 35px); }
+  .dress-guide__subtitle { min-height: 0; margin-top: 3px; font-size: 17px; }
+  .dress-guide__code { align-items: flex-start; gap: 3px; margin-top: 9px; }
+  .dress-guide__code-value { font-size: 11px; }
+  .dress-guide__note { margin-top: 2px; font-size: 8px; }
+  .dress-guide__looks { grid-column: 2; grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+  .dress-guide__look-link > span { right: 4px; bottom: 4px; font-size: 6px; }
+  .dress-guide__look figcaption { padding-top: 4px; font-size: 7px; }
+  .dress-guide__footer { align-items: flex-start; flex-direction: column; gap: 0; padding-inline: 24px; }
+  .dress-guide__footer > p { padding-top: 10px; font-size: 9px; }
+  .dress-guide__back { min-height: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .restaurant-guide__entry a, .restaurant-guide__back { transition: color .18s ease, border-color .18s ease; }
+  .dress-guide__look-link img { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .dress-guide__look-link:hover img { transform: scale(1.035); }
+  .dress-guide__back { transition: color .18s ease, text-decoration-color .18s ease; }
 }
 .rsvp-feedback__status { color: var(--color-cream-light); font-size: 12px; text-align: left; }
 .rsvp-feedback__status:not(:empty) { display: flex; align-items: baseline; gap: var(--space-sm); padding: 0 var(--space-sm) var(--space-sm); }
