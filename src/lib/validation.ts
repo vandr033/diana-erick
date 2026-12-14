@@ -6,6 +6,21 @@ import { parseRichTextDocument } from "@/src/lib/rich-text";
 const requiredText = (message: string, max = 500) =>
   z.string().trim().min(1, message).max(max, `No puede superar los ${max} caracteres.`);
 
+const registryImage = z.string().max(360_000, "Cada imagen QR debe pesar como máximo 256 KB.")
+  .refine((value) => value === "" || /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value), "Usa una imagen PNG, JPG o WebP válida para cada código QR.");
+const dianaContactUrl = z.string().trim().max(300, "El enlace de Diana no puede superar los 300 caracteres.")
+  .refine((value) => {
+    if (!value) return true;
+    if (/^mailto:/i.test(value)) return /^mailto:[^@\s]+@[^@\s]+\.[^@\s]+$/i.test(value);
+    if (/^tel:/i.test(value)) return /^tel:\+?[\d(). -]{8,20}$/i.test(value);
+    try {
+      const url = new URL(value);
+      return (url.protocol === "http:" || url.protocol === "https:") && Boolean(url.hostname);
+    } catch {
+      return false;
+    }
+  }, "Usa un enlace https, mailto o tel válido.");
+
 const parentNames = z.string().trim().max(201).refine((value) => {
   const lines = value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
   return lines.length <= 2 && lines.every((line) => line.length <= 100);
@@ -89,6 +104,11 @@ export const contentSchema = z.object({
   rsvpDeadlineDate: z.string().date("La fecha límite no es válida."),
   deadlinePrefix: requiredText("Ingresa el encabezado de la fecha límite.", 120),
   deadlineSubtitle: requiredText("Ingresa el subtítulo de la fecha límite.", 120),
+  registryBlurb: requiredText("Ingresa el texto del Registry.", 500),
+  registryQr1: registryImage,
+  registryQr2: registryImage,
+  registryQr3: registryImage,
+  dianaContactUrl,
   footerText: requiredText("Ingresa el texto del pie de página.", 120),
   hotelName: requiredText("Ingresa el nombre del hotel recomendado.", 160),
   hotelLocationUrl: z.string().url("La URL de ubicación no es válida.").refine((value) => value.startsWith("http://") || value.startsWith("https://"), "La URL debe comenzar con http o https."),

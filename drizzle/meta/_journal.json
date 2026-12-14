@@ -148,6 +148,20 @@
       "when": 1797117250015,
       "tag": "0020_event_transport_info",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1797251587062,
+      "tag": "0021_boring_darkhawk",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1797251902437,
+      "tag": "0022_acoustic_medusa",
+      "breakpoints": true
     }
   ]
 }

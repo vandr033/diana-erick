@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { Attendance, AttendanceDay, Event, InvitationPhase, PersonRsvp, SiteSettings } from "@/src/db/schema";
 import { companionLabel, rsvpDays, transportLabels } from "@/src/lib/invitation-party";
@@ -184,7 +184,7 @@ function DayAttendance({ event, names, people, open, onToggle, incomplete, onCha
   </div>;
 }
 
-export function RsvpForm({ settings, events, endpoint = "/api/rsvp", initialFullName = "", invitationToken, phase, transportIncluded = true, companions = [], savedConfirmation, canEdit = true, countdownEvent }: { settings: RsvpFormSettings; events: Event[]; endpoint?: string; initialFullName?: string; invitationToken?: string; phase?: InvitationPhase; transportIncluded?: boolean; companions?: string[]; savedConfirmation?: RsvpConfirmation; canEdit?: boolean; countdownEvent?: Event }) {
+export function RsvpForm({ settings, events, endpoint = "/api/rsvp", initialFullName = "", invitationToken, phase, transportIncluded = true, companions = [], savedConfirmation, canEdit = true, countdownEvent, children }: { settings: RsvpFormSettings; events: Event[]; endpoint?: string; initialFullName?: string; invitationToken?: string; phase?: InvitationPhase; transportIncluded?: boolean; companions?: string[]; savedConfirmation?: RsvpConfirmation; canEdit?: boolean; countdownEvent?: Event; children?: ReactNode }) {
   const isFinal = phase === "final";
   const days = rsvpDays.flatMap(({ slug, field }) => {
     const event = events.find((item) => item.slug === slug);
@@ -372,6 +372,7 @@ export function RsvpForm({ settings, events, endpoint = "/api/rsvp", initialFull
         {confirmationContent ?? (canEdit ? formContent : <div className="rsvp-closed" role="status">{settings.rsvpClosedMessage}</div>)}
       </div>
     </section>
+    {children}
     {countdownEvent && <DeadlineSection settings={settings} targetEvent={countdownEvent} headingRef={isFinal ? guideRef : undefined}
       actions={isFinal && <div className="guest-guide">
         <nav className="guest-guide__links" aria-label="Información para invitados">

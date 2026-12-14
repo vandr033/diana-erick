@@ -1,0 +1,1 @@
+ALTER TABLE `site_settings` ADD `diana_contact_url` text DEFAULT '' NOT NULL;

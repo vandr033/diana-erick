@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getEvents } from "@/src/db/queries";
+import { getEvents, getSettings } from "@/src/db/queries";
 
 const inspirationByEvent = {
   viernes: {
@@ -61,7 +61,7 @@ function formatEventDate(value: string) {
 }
 
 export async function DressInspirationGuide({ invitationPath }: { invitationPath: string }) {
-  const events = await getEvents(true);
+  const [events, settings] = await Promise.all([getEvents(true), getSettings()]);
   const days = events.flatMap((event) => {
     const inspiration = inspirationByEvent[event.slug as keyof typeof inspirationByEvent];
     return inspiration ? [{ event, inspiration }] : [];
@@ -111,6 +111,11 @@ export async function DressInspirationGuide({ invitationPath }: { invitationPath
             </li>
           ))}
         </ol>
+
+        <section className="dress-guide__contact" aria-label="Contacto">
+          <p>Cualquier duda, escribirle a Diana.</p>
+          {settings.dianaContactUrl && <a href={settings.dianaContactUrl} target="_blank" rel="noreferrer">Escribirle a Diana ↗</a>}
+        </section>
 
         <footer className="dress-guide__footer">
           <p>Ideas de estilo para acompañar el código de cada evento.</p>

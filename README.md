@@ -103,7 +103,7 @@ No se ejecutan migraciones ni seed automáticamente en cada request de Vercel. D
 - `/admin/responses/[id]` — ver, editar o eliminar una respuesta.
 - `/admin/whatsapp` — importar invitados, abrir mensajes manuales de WhatsApp y copiar enlaces.
 - `/admin/invitaciones` — gestionar invitados y enlaces de la invitación final.
-- `/admin/content` — editar textos públicos.
+- `/admin/content` — editar textos públicos, subir los tres QR del Registry y configurar el enlace de contacto para vestimenta.
 - `/admin/events` — editar los tres eventos.
 - `/admin/settings` — SEO y apertura/cierre de confirmaciones.
 - `/api/admin/responses/export` — exportación protegida `.xlsx`.
