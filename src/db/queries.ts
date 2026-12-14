@@ -82,7 +82,15 @@ export async function getResponses(filters: Parameters<typeof responseFilterCond
 
 export async function getDashboardStats() {
   try {
-    const rows = await db.select().from(rsvpResponses).where(eq(rsvpResponses.phase, "save-the-date")).orderBy(desc(rsvpResponses.submittedAt));
+    const [rows, finalResponseStats, finalInvitationStats] = await Promise.all([
+      db.select().from(rsvpResponses).where(eq(rsvpResponses.phase, "save-the-date")).orderBy(desc(rsvpResponses.submittedAt)),
+      db.select({ total: count() }).from(rsvpResponses).where(eq(rsvpResponses.phase, "final")),
+      db.select({
+        total: count(),
+        opened: sql<number>`coalesce(sum(case when ${invitationGuests.invitationOpenedAt} is not null then 1 else 0 end), 0)`,
+      }).from(invitationGuests).where(eq(invitationGuests.phase, "final")),
+    ]);
+
     return {
       total: rows.length,
       confirmations: rows.filter((row) => row.attendsFriday === "yes" || row.attendsSaturday === "yes" || row.attendsSunday === "yes").length,
@@ -90,10 +98,24 @@ export async function getDashboardStats() {
       saturday: rows.filter((row) => row.attendsSaturday === "yes").length,
       sunday: rows.filter((row) => row.attendsSunday === "yes").length,
       none: rows.filter((row) => row.attendsFriday === "no" && row.attendsSaturday === "no" && row.attendsSunday === "no").length,
+      finalInvitations: {
+        guests: finalInvitationStats[0]?.total ?? 0,
+        opened: finalInvitationStats[0]?.opened ?? 0,
+        responses: finalResponseStats[0]?.total ?? 0,
+      },
       recent: rows.slice(0, 10),
     };
   } catch {
-    return { total: 0, confirmations: 0, friday: 0, saturday: 0, sunday: 0, none: 0, recent: [] };
+    return {
+      total: 0,
+      confirmations: 0,
+      friday: 0,
+      saturday: 0,
+      sunday: 0,
+      none: 0,
+      finalInvitations: { guests: 0, opened: 0, responses: 0 },
+      recent: [],
+    };
   }
 }
 

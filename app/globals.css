@@ -143,8 +143,9 @@ h1, h2, h3 { font-family: var(--font-display), serif; font-weight: 300; }
 .registry-section h2 { color: var(--color-cream-light); font-size: clamp(54px, 7vw, 82px); line-height: .86; }
 .registry-section__message { max-width: 68ch; color: color-mix(in srgb, var(--color-cream-light) 92%, transparent); font-size: clamp(13px, 1.3vw, 16px); line-height: 1.7; white-space: pre-line; }
 .registry-section__codes { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); margin-top: clamp(8px, 1vw, 14px); }
-.registry-section__code { display: grid; place-items: center; aspect-ratio: 1; padding: clamp(12px, 2vw, 22px); border: 1px solid rgba(48, 55, 47, .12); background: var(--color-cream-light); }
-.registry-section__code img { display: block; width: min(100%, 260px); height: auto; aspect-ratio: 1; object-fit: contain; }
+.registry-section__code { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: 0; padding: clamp(12px, 2vw, 22px); border: 1px solid rgba(48, 55, 47, .12); background: var(--color-cream-light); }
+.registry-section__code img { display: block; width: min(100%, 240px); height: auto; aspect-ratio: 1; object-fit: contain; }
+.registry-section__code-label { width: min(100%, 240px); color: var(--color-olive-dark); font-size: clamp(10px, 1vw, 12px); font-weight: 600; letter-spacing: .1em; line-height: 1.4; overflow-wrap: anywhere; text-align: center; text-transform: uppercase; }
 
 
 .rsvp-section { position: relative; min-height: 100svh; display: flex; align-items: center; padding: clamp(72px, 12vw, 152px) 20px; border-top: 1px solid color-mix(in srgb, var(--color-olive) 52%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--color-olive) 6%, var(--color-cream)) 0%, var(--color-cream) 50%, color-mix(in srgb, var(--color-olive) 6%, var(--color-cream)) 100%); }
@@ -528,8 +529,8 @@ h1, h2, h3 { font-family: var(--font-display), serif; font-weight: 300; }
 }
 
 /* Administración: una capa más silenciosa y funcional que la invitación pública. */
-.admin-app { min-height: 100vh; background: #f0eadb; color: var(--color-ink); display: grid; grid-template-columns: 235px minmax(0, 1fr); }
-.admin-sidebar { background: var(--color-olive); color: var(--color-cream-light); min-height: 100vh; display: flex; flex-direction: column; padding: 28px 20px 22px; }
+.admin-app { min-height: 100vh; background: #f0eadb; color: var(--color-ink); display: grid; grid-template-columns: 235px minmax(0, 1fr); align-items: start; }
+.admin-sidebar { position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--color-olive); color: var(--color-cream-light); display: flex; flex-direction: column; padding: 28px 20px 22px; }
 .admin-brand { display: flex; align-items: center; gap: 10px; }
 .admin-brand__mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(251, 246, 234, .7); font-family: var(--font-display), serif; font-size: 24px; line-height: 1; }
 .admin-brand strong { display: block; font-family: var(--font-display), serif; font-size: 21px; font-weight: 500; line-height: 1; }
@@ -636,4 +637,102 @@ h1, h2, h3 { font-family: var(--font-display), serif; font-weight: 300; }
 .wedding-import__table input[type="checkbox"] { accent-color: var(--color-olive); }
 @media (max-width: 620px) {
   .wedding-import__table td > .admin-field { flex: 0 1 68%; }
+}
+
+.admin-section-nav {
+  position: sticky;
+  top: 12px;
+  z-index: 8;
+  display: flex;
+  gap: 5px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 6px;
+  border: 1px solid rgba(48, 55, 47, .16);
+  background: var(--color-cream-light);
+  box-shadow: 0 4px 14px rgba(48, 55, 47, .07);
+  scrollbar-width: none;
+}
+.admin-section-nav::-webkit-scrollbar { display: none; }
+.admin-section-nav a {
+  flex: none;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 11px;
+  color: var(--color-olive-dark);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.admin-section-nav a:hover { background: color-mix(in srgb, var(--color-olive) 9%, var(--color-cream-light)); }
+.admin-section-nav a:focus-visible { outline: 2px solid var(--color-olive); outline-offset: -2px; }
+.admin-form-section[id], .admin-event-section { scroll-margin-top: 88px; }
+.admin-event-list { gap: 24px; }
+.event-form__group { display: grid; gap: 14px; }
+.event-form__group + .event-form__group { padding-top: 22px; border-top: 1px solid rgba(48, 55, 47, .16); }
+.event-form__group-heading { display: grid; gap: 2px; }
+.event-form__group-heading .admin-eyebrow { margin-bottom: 0; }
+
+.admin-dashboard { gap: 38px; }
+.dashboard-overview { display: grid; gap: 28px; }
+.dashboard-phase { display: grid; gap: 15px; }
+.dashboard-phase--final { padding-top: 26px; border-top: 1px solid rgba(48, 55, 47, .17); }
+.dashboard-phase__heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.dashboard-phase__heading > div { display: grid; gap: 7px; }
+.dashboard-phase__heading .admin-eyebrow { margin-bottom: 0; }
+.dashboard-phase__heading h2 { color: var(--color-ink); font-family: var(--font-display), serif; font-size: clamp(30px, 3.5vw, 42px); font-weight: 400; line-height: .9; }
+.dashboard-phase__heading p:last-child { max-width: 58ch; color: var(--color-muted); font-size: 11px; line-height: 1.5; }
+.dashboard-phase .admin-stats-grid { gap: 9px; }
+.dashboard-phase .admin-stat { min-height: 104px; padding: 15px; }
+.dashboard-phase .admin-stat strong { font-size: 41px; }
+.dashboard-shortcuts { padding-top: 27px; border-top: 1px solid rgba(48, 55, 47, .17); }
+.dashboard-shortcuts .admin-section-heading { margin-bottom: 10px; }
+.dashboard-shortcuts .admin-section-heading h2 { font-size: clamp(30px, 3.5vw, 42px); line-height: .9; }
+.dashboard-shortcuts__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; }
+.dashboard-shortcut {
+  display: grid;
+  grid-template-columns: minmax(100px, .52fr) minmax(0, 1.48fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 17px 10px 18px 0;
+  border-top: 1px solid rgba(48, 55, 47, .16);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background-color .18s ease;
+}
+.dashboard-shortcut:hover { background: color-mix(in srgb, var(--color-olive) 5%, transparent); }
+.dashboard-shortcut:focus-visible { outline: 2px solid var(--color-olive); outline-offset: 2px; }
+.dashboard-shortcut__stage { padding-top: 3px; color: var(--color-olive-dark); font-size: 8px; font-weight: 700; letter-spacing: .11em; line-height: 1.4; text-transform: uppercase; }
+.dashboard-shortcut__copy { display: grid; gap: 5px; }
+.dashboard-shortcut__copy strong { color: var(--color-olive-dark); font-family: var(--font-display), serif; font-size: 22px; font-weight: 500; line-height: .98; }
+.dashboard-shortcut__copy > span { max-width: 48ch; color: var(--color-muted); font-size: 10px; line-height: 1.55; }
+.dashboard-shortcut__arrow { align-self: center; color: var(--color-olive-dark); font-size: 17px; transition: transform .18s ease; }
+.dashboard-shortcut:hover .dashboard-shortcut__arrow { transform: translateX(3px); }
+
+@media (max-width: 1100px) {
+  .dashboard-shortcut { grid-template-columns: minmax(78px, .42fr) minmax(0, 1.58fr) auto; gap: 10px; }
+}
+@media (max-width: 900px) {
+  .admin-mobile-header { position: sticky; top: 0; z-index: 12; }
+  .admin-section-nav { top: 72px; width: 100%; }
+  .admin-form-section[id], .admin-event-section { scroll-margin-top: 136px; }
+}
+@media (max-width: 620px) {
+  .admin-dashboard { gap: 30px; }
+  .dashboard-phase__heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .dashboard-phase__heading .admin-text-link { min-height: 40px; display: inline-flex; align-items: center; }
+  .dashboard-phase .admin-stat { min-height: 100px; padding: 13px; }
+  .dashboard-phase .admin-stat strong { font-size: 38px; }
+  .dashboard-shortcuts__list { grid-template-columns: 1fr; }
+  .dashboard-shortcut { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "stage arrow" "copy arrow"; gap: 5px 12px; padding-block: 15px; }
+  .dashboard-shortcut__stage { grid-area: stage; }
+  .dashboard-shortcut__copy { grid-area: copy; }
+  .dashboard-shortcut__arrow { grid-area: arrow; }
+  .dashboard-shortcut__copy strong { font-size: 21px; }
 }

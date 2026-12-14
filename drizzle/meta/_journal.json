@@ -162,6 +162,13 @@
       "when": 1797251902437,
       "tag": "0022_acoustic_medusa",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1797254504107,
+      "tag": "0023_registry_qr_labels",
+      "breakpoints": true
     }
   ]
 }
